@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log Checker: атаки в журнале сервера</title>
+  <meta name="description" content="Загрузи журнал сайта или SSH. Страница найдёт в нём перебор паролей, сканирование и взлом через адрес и подскажет, что делать. Файл не уходит с твоего устройства.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1 class="word">LOG CHECKER</h1>
+      <div class="row">
+        <p class="lead">Загрузи журнал сервера. Найдём в нём атаки и скажем, что делать.</p>
+        <div class="ctrl">
+          <label class="pick">
+            <input id="file-input" type="file" multiple>
+            <span id="file-label">Выбрать журнал</span>
+          </label>
+          <button id="run-btn" class="go" type="button" disabled>Найти атаки</button>
+        </div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <p id="status-line" class="status" aria-live="polite"></p>
+      <p class="fine">Файл никуда не отправляется: всё считается в твоём браузере. <button id="demo-btn" class="linkbtn" type="button">Попробовать на примере</button></p>
+    </section>
+
+    <section id="result" class="block" hidden aria-labelledby="h-result">
+      <h2 id="h-result" class="sr-only">Результат</h2>
+      <div id="res-summary"></div>
+      <div id="res-cats" class="cats"></div>
+      <ol id="res-list" class="finds"></ol>
+      <button id="more-btn" class="more" type="button" hidden></button>
+      <p id="res-stats" class="fine"></p>
+    </section>
+
+    <section class="block">
+      <h2>Где взять журнал</h2>
+      <ol class="steps">
+        <li><span><b>Сайт на nginx:</b> файл <code>/var/log/nginx/access.log</code>. На Apache: <code>/var/log/apache2/access.log</code>.</span></li>
+        <li><span><b>Вход по SSH:</b> <code>/var/log/auth.log</code> (Ubuntu, Debian) или <code>/var/log/secure</code> (CentOS). Можно выбрать сразу несколько файлов.</span></li>
+        <li><span><b>Сжатые архивы</b> (<code>access.log.2.gz</code>) тоже подойдут. Нет своего журнала? Нажми «Попробовать на примере».</span></li>
+      </ol>
+    </section>
+
+    <section class="block alt">
+      <h2>Что ищем</h2>
+      <dl class="what">
+        <div><dt>Подбор паролей</dt><dd>Много неудачных входов подряд, в том числе с разных адресов на один аккаунт.</dd></div>
+        <div><dt>Сканирование</dt><dd>Сотни запросов к несуществующим страницам, попытки найти .env, админки и копии сайта.</dd></div>
+        <div><dt>Атаки через адрес</dt><dd>SQL-инъекции, чтение чужих файлов, внедрение скриптов, запуск команд. Хитрые кодировки раскрываем.</dd></div>
+        <div><dt>Открытые секреты</dt><dd>Файл с паролями, который сервер отдал в ответ на запрос.</dd></div>
+      </dl>
+      <p class="fine">Страница находит признаки атак, но не доказывает взлом. Метки MITRE ATT&amp;CK показывают, к какой технике атакующих относится находка.</p>
+    </section>
+  </main>
+  <footer class="foot">Учебный проект. Все находки стоит проверять вручную.</footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
